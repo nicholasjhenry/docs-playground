@@ -1,0 +1,3 @@
+[submodule ".vendor/agents-playbook"]
+	path = .vendor/agents-playbook
+	url = https://github.com/nicholasjhenry/agents-playbook.git
