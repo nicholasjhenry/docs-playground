@@ -77,7 +77,7 @@ defmodule EuRent.MixProject do
       showcase: [
         title: "EuRent Showcase",
         audience: "People who want to see every ExDoc option in use.",
-        docs: showcase_docs()
+        docs: &showcase_docs/0
       ]
     ]
   end
@@ -267,11 +267,16 @@ defmodule EuRent.MixProject do
     set_config = Keyword.fetch!(docs_sets(), set)
     output = Path.join("doc", to_string(set))
 
+    # A set gives its options as a keyword list, or as a function that is
+    # called here, after the project is compiled.
+    set_docs =
+      case set_config[:docs] do
+        docs when is_function(docs, 0) -> docs.()
+        docs -> docs
+      end
+
     options =
-      Keyword.merge(
-        [apps: [config[:app]], formatters: ["html"], output: output],
-        set_config[:docs]
-      )
+      Keyword.merge([apps: [config[:app]], formatters: ["html"], output: output], set_docs)
 
     File.rm_rf!(output)
 
