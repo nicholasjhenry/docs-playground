@@ -38,6 +38,7 @@ defmodule EuRent.Rentals.Rental do
       iex> EuRent.Rentals.Rental.rental_days(rental)
       7
   """
+  @doc unit: :days
   @spec rental_days(t()) :: pos_integer()
   def rental_days(%__MODULE__{pick_up_date: pick_up_date, return_date: return_date}) do
     Date.diff(return_date, pick_up_date)

@@ -1,0 +1,44 @@
+# EuRent cheatsheet
+
+A cheatsheet is an extra page with the `.cheatmd` extension.
+
+## Booking
+{: .col-2}
+
+### Book a rental
+
+```elixir
+{:ok, rental} =
+  EuRent.Rentals.book(
+    :compact,
+    ~D[2027-03-01],
+    ~D[2027-03-08]
+  )
+```
+
+### Reasons a booking is refused
+
+| Reason                      | Condition                   |
+| --------------------------- | --------------------------- |
+| `:unknown_car_group`        | Not an EuRent car group     |
+| `:return_not_after_pick_up` | Return on or before pick-up |
+| `:rental_too_long`          | Longer than 90 days         |
+
+## Pricing
+{: .col-2}
+
+### Quote a rental
+
+```elixir
+quote = EuRent.Pricing.quote_rental(rental)
+quote.total
+#=> 31500
+```
+
+### Daily rates
+
+| Car group    | Euro cents |
+| ------------ | ---------- |
+| `:economy`   | 3500       |
+| `:compact`   | 4500       |
+| `:full_size` | 6500       |

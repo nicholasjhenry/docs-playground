@@ -41,6 +41,7 @@ defmodule EuRent.Pricing do
       iex> EuRent.Pricing.quote_rental(rental)
       %EuRent.Pricing.Quote{rental_days: 3, daily_rate: 3500, total: 10500}
   """
+  @doc section: :quoting
   @spec quote_rental(Rental.t()) :: Quote.t()
   def quote_rental(%Rental{} = rental) do
     rental_days = Rental.rental_days(rental)

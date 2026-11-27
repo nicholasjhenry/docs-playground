@@ -1,0 +1,12 @@
+# EuRent notebook
+
+A Livebook notebook is an extra page with the `.livemd` extension. ExDoc
+renders it as a page with a "Run in Livebook" badge, and copies the notebook
+file to the output.
+
+## Book and quote a rental
+
+```elixir
+{:ok, rental} = EuRent.Rentals.book(:compact, ~D[2027-03-01], ~D[2027-03-08])
+EuRent.Pricing.quote_rental(rental)
+```

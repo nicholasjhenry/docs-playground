@@ -1,0 +1,4 @@
+EuRent is an example application.
+
+A file with an extension that ExDoc does not render, such as this text file,
+is added to the documentation as it is.

@@ -14,6 +14,7 @@ defmodule EuRent.Rentals.CarGroup do
       iex> EuRent.Rentals.CarGroup.all()
       [:economy, :compact, :full_size]
   """
+  @doc section: :lookup
   @spec all() :: [EuRent.Rentals.Rental.car_group()]
   def all, do: [:economy, :compact, :full_size]
 

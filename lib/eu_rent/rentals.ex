@@ -63,6 +63,7 @@ defmodule EuRent.Rentals do
       iex> EuRent.Rentals.book(:compact, ~D[2027-03-01], ~D[2027-09-01])
       {:error, :rental_too_long}
   """
+  @doc section: :booking
   @spec book(atom(), Date.t(), Date.t()) :: {:ok, Rental.t()} | {:error, booking_error()}
   def book(car_group, %Date{} = pick_up_date, %Date{} = return_date) when is_atom(car_group) do
     with :ok <- CarGroup.validate(car_group),

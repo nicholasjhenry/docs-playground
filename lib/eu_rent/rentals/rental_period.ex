@@ -14,6 +14,7 @@ defmodule EuRent.Rentals.RentalPeriod do
       iex> EuRent.Rentals.RentalPeriod.maximum_rental_days()
       90
   """
+  @doc section: :lookup, unit: :days
   @spec maximum_rental_days() :: pos_integer()
   def maximum_rental_days, do: 90
 

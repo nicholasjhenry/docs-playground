@@ -1,7 +1,7 @@
 # EuRent
 
 A proof of concept: one Mix application, in the standard file layout, that
-builds three documentation sets with [ExDoc](https://hexdocs.pm/ex_doc). It is
+builds four documentation sets with [ExDoc](https://hexdocs.pm/ex_doc). It is
 not an umbrella project.
 
 EuRent itself is a small example application that books car rentals and quotes
@@ -15,18 +15,19 @@ mix docs
 open doc/index.html
 ```
 
-`mix docs` builds every set. `mix docs.handbook`, `mix docs.api`, and
-`mix docs.internals` each build one.
+`mix docs` builds every set. `mix docs.handbook`, `mix docs.api`,
+`mix docs.internals`, and `mix docs.showcase` each build one.
 
 ## Documentation Sets
 
-| Set         | Reader                          | Modules            | Pages                           | Output           |
-| ----------- | ------------------------------- | ------------------ | ------------------------------- | ---------------- |
-| `handbook`  | A person who learns EuRent      | None               | A tutorial and a how-to guide   | `doc/handbook/`  |
-| `api`       | A developer who calls EuRent    | The public modules | A reference overview            | `doc/api/`       |
-| `internals` | A maintainer who changes EuRent | Every module       | An explanation, and this README | `doc/internals/` |
+| Set         | Reader                                       | Modules            | Pages                                                    | Output           |
+| ----------- | -------------------------------------------- | ------------------ | -------------------------------------------------------- | ---------------- |
+| `handbook`  | A person who learns EuRent                   | None               | A tutorial and a how-to guide                            | `doc/handbook/`  |
+| `api`       | A developer who calls EuRent                 | The public modules | A reference overview                                     | `doc/api/`       |
+| `internals` | A maintainer who changes EuRent              | Every module       | An explanation, and this README                          | `doc/internals/` |
+| `showcase`  | A person who wants to see every ExDoc option | Every module       | A reference of every option, and one page of each format | `doc/showcase/`  |
 
-`doc/index.html` links to the three sets.
+`doc/index.html` links to the four sets.
 
 ## How It Works
 
@@ -51,6 +52,10 @@ links to the `api` set as `../api/EuRent.Rentals.html#book/3`. ExDoc links a
 name in backticks only to a module of the same set, and warns about a name
 that refers to a module the set filters out.
 
+**The `showcase` set sets every option of ExDoc.** `showcase_docs/0` in
+`mix.exs` holds the options, and `guides/showcase/configuration.md` gives the
+value and the effect of each one.
+
 **A warning fails the build.** `mix docs` exits with an error where ExDoc
 warns. A page of the `api` set that names an internal module in backticks
 therefore stops the build.
@@ -63,6 +68,7 @@ lib/eu_rent/            the application, one directory for each component
 guides/handbook/        the pages of the handbook set
 guides/api/             the pages of the api set
 guides/internals/       the pages of the internals set
+guides/showcase/        the pages, the images, and the assets of the showcase set
 doc/                    the output, one directory for each set
 ```
 
@@ -77,7 +83,10 @@ doc/                    the output, one directory for each set
 
 - The `docs` alias takes no command line options, so `mix docs --open` does
   not open a browser.
-- Each set builds the HTML format only.
+- Each set builds the HTML format only, apart from the `showcase` set, which
+  also builds Markdown and EPUB.
+- The pages of the `showcase` set load the Mermaid script from
+  `cdn.jsdelivr.net`, so its diagram needs a network connection.
 - The search of a set finds only the pages of that set.
 
 ## Agent Skills
