@@ -80,6 +80,33 @@ The extension of a file decides how ExDoc renders it.
 | `:groups_for_modules`     | `Public modules` and `Internal modules` | The sidebar lists the modules below these two headings.                                     |
 | `:nest_modules_by_prefix` | `[EuRent.Rentals, EuRent.Pricing]`      | The sidebar shows `EuRent.Rentals.Rental` as `.Rental`, below the heading `EuRent.Rentals`. |
 
+### The form of a module name in each option
+
+The options that select modules do not match the same form of a module name.
+A regex written for one option does not match in another.
+
+| Option                    | Pattern                                   | The pattern is matched against                                                                                                   | `EuRent.Rentals` is matched as |
+| ------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `:filter_modules`         | A regex, or a string that holds a regex   | The module atom as a string, from `Atom.to_string/1`. An Elixir module has the `Elixir.` prefix. An Erlang module has no prefix. | `"Elixir.EuRent.Rentals"`      |
+| `:filter_modules`         | A function of the module and its metadata | The module atom.                                                                                                                 | `EuRent.Rentals`               |
+| `:groups_for_modules`     | A regex                                   | The name as the documentation shows it, with no prefix.                                                                          | `"EuRent.Rentals"`             |
+| `:groups_for_modules`     | A string                                  | The name as the documentation shows it. The whole name must be equal to the string.                                              | `"EuRent.Rentals"`             |
+| `:groups_for_modules`     | A module                                  | The module atom.                                                                                                                 | `EuRent.Rentals`               |
+| `:nest_modules_by_prefix` | A module                                  | The start of the name as the documentation shows it. This option takes no regex.                                                 | `EuRent.Rentals`               |
+
+These two regexes select the same modules, each in the form of its option:
+
+```elixir
+filter_modules: ~r/^Elixir\.EuRent\.Rentals(\.|$)/,
+groups_for_modules: [Rentals: ~r/^EuRent\.Rentals(\.|$)/]
+```
+
+A regex of `:filter_modules` with no `Elixir.` prefix after its `^` matches no
+Elixir module, so the set holds no module. ExDoc gives no warning about the
+regex. It warns only where a page names a module that is then not in the set.
+
+A module goes to the first group of `:groups_for_modules` that matches it.
+
 ## The functions and the types of a module
 
 | Option                   | Value in this set                                   | Effect in this set                                                                                  |

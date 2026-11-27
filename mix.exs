@@ -141,6 +141,11 @@ defmodule EuRent.MixProject do
       },
 
       # The modules
+      #
+      # The two regexes below match different forms of a module name.
+      # `:filter_modules` matches the atom as a string, which has the `Elixir.`
+      # prefix: "Elixir.EuRent.Rentals". `:groups_for_modules` matches the name
+      # as the documentation shows it, with no prefix: "EuRent.Rentals".
       filter_modules: ~r/^Elixir\.EuRent\./,
       groups_for_modules: [
         "Public modules": [
